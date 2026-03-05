@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM Practice - Coding Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+</head>
+<body>
+    <!-- Top Nav Bar -->
+    <nav class="topnav">
+        <div class="topnav-left">
+            <span class="logo">⚡ OM Practice</span>
+        </div>
+        <div class="topnav-right">
+            <button id="add-question-btn" class="btn btn-primary btn-sm">➕ Add Question</button>
+            <button id="toggle-editor-btn" class="btn btn-toggle">&#x2728; Show Editor</button>
+        </div>
+    </nav>
+
+    <div class="app-layout">
+        <!-- Sidebar: Question List -->
+        <aside class="sidebar">
+            <div class="filter-section">
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+            <div class="questions-list" id="questions-list">
+                <!-- Questions loaded here -->
+            </div>
+        </aside>
+
+        <!-- Left Panel: Question Details -->
+        <section class="question-panel" id="question-panel">
+            <div class="question-panel-header">
+                <div class="question-title-row">
+                    <h2 id="question-title">Select a question</h2>
+                    <span class="difficulty-badge" id="difficulty-badge"></span>
+                </div>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="approach">Approach</button>
+                    <button class="tab-btn" data-tab="solution">Solution</button>
+                    <button class="tab-btn" data-tab="edit">✏️ Edit</button>
+                </div>
+            </div>
+
+            <div class="question-panel-body">
+                <div class="tab-content active" id="description-tab">
+                    <div id="question-description" class="prose">
+                        <p class="placeholder-text">👈 Select a question from the left to begin.</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="approach-tab">
+                    <div id="question-approach" class="prose"></div>
+                </div>
+
+                <div class="tab-content" id="solution-tab">
+                    <div id="question-solution" class="solution-view"></div>
+                </div>
+
+                <div class="tab-content" id="edit-tab">
+                    <div class="edit-form">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="edit-title" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" id="edit-category" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Difficulty</label>
+                            <select id="edit-difficulty" class="form-input">
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="edit-description" class="form-textarea" rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Approach</label>
+                            <textarea id="edit-approach" class="form-textarea" rows="5"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Solution (Code)</label>
+                            <textarea id="edit-solution" class="form-textarea code-textarea" rows="8"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button id="save-question-btn" class="btn btn-primary">💾 Save</button>
+                            <button id="delete-question-btn" class="btn btn-danger">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resizer -->
+        <div class="resizer" id="resizer"></div>
+
+        <!-- Right Panel: Code Editor -->
+        <section class="editor-panel" id="editor-section" style="display:none;">
+            <div class="editor-topbar">
+                <div class="editor-topbar-left">
+                    <select id="language-select" class="lang-select">
+                        <option value="c">C</option>
+                        <option value="cpp">C++</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                    </select>
+                </div>
+                <div class="editor-topbar-right">
+                    <button id="run-btn" class="btn btn-run">▶ Run</button>
+                    <button id="clear-btn" class="btn btn-secondary btn-sm">⊘ Clear</button>
+                </div>
+            </div>
+
+            <div class="editor-code-area" id="code-editor"></div>
+
+            <div class="output-panel">
+                <div class="output-header">
+                    <span>Output</span>
+                    <button onclick="document.getElementById('terminal').innerHTML=''" class="btn btn-secondary btn-sm" style="font-size:11px;padding:2px 8px;">Clear</button>
+                </div>
+                <div class="terminal" id="terminal">
+                    <div class="terminal-line info">$ Ready to execute code...</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Question Modal -->
+    <div id="add-question-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Add New Question</h2>
+                <button class="modal-close" onclick="closeAddModal()">&times;</button>
+            </div>
+            <div class="edit-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="new-title" class="form-input" placeholder="Question title">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="new-category" class="form-input" placeholder="e.g. Arrays, Strings">
+                </div>
+                <div class="form-group">
+                    <label>Difficulty</label>
+                    <select id="new-difficulty" class="form-input">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="new-description" class="form-textarea" rows="3" placeholder="Problem description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Approach</label>
+                    <textarea id="new-approach" class="form-textarea" rows="4" placeholder="Explain the approach..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Solution (Code)</label>
+                    <textarea id="new-solution" class="form-textarea code-textarea" rows="6" placeholder="Code solution..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button id="create-question-btn" class="btn btn-primary">💾 Create</button>
+                    <button onclick="closeAddModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

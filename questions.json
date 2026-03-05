@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "Count Character Frequency in String (Brute Force and Binary Search)",
+    "description": "Given a string, count the frequency of each character using both brute force and binary search approaches.",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 2,
+    "title": "Count Subsequence Words",
+    "description": "Given a string s and an array of words, count how many words can be formed as a subsequence of s by deleting some characters.",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 3,
+    "title": "Parenthesis Balance Program",
+    "description": "Check if the parentheses in a string are balanced.",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 4,
+    "title": "Producer and Consumer Program",
+    "description": "Classic producer-consumer problem using threads and a buffer.",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 5,
+    "title": "Find the Longest Subarray and Its Length",
+    "description": "Find the longest subarray with all unique elements and its length.",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 6,
+    "title": "Implement Routing Table",
+    "description": "Implement a simple routing table using a structure.",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 7,
+    "title": "Convert Little Endian to Big Endian and Vice Versa",
+    "description": "Convert a 32-bit integer from little endian to big endian and vice versa.",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 8,
+    "title": "Implement Merge Sort",
+    "description": "Sort an array using merge sort algorithm.",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 9,
+    "title": "SPI to TKR Packet from NIC and Copy to User Space",
+    "description": "Describe how to receive a packet from a Network Interface Card (NIC) using SPI and copy it to user space (conceptual answer).",
+    "category": "Interview Questions",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 1772699911763,
+    "title": "jkdkjd",
+    "category": "jhsks",
+    "description": "",
+    "difficulty": "Medium"
+  }
+]
